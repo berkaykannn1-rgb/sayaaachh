@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayaç</title>
+    <style>
+        body { background: #f7fafc; font-family: 'Segoe UI', Arial, sans-serif; margin:0; }
+        .container { text-align: center; margin-top: 60px; }
+        h1 { font-size: 2em; color: #222; }
+        #countdown {
+            display: inline-flex;
+            gap: 18px;
+            margin-top: 32px;
+        }
+        .count-box {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px #0002;
+            padding: 18px 22px 10px 22px;
+            min-width: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid #111;
+        }
+        .count-number {
+            font-size: 2.1em;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: 1px;
+        }
+        .count-label {
+            font-size: 1em;
+            color: #222;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+        /* Responsive tasarım */
+        @media (max-width: 600px) {
+            .container { margin-top: 24px; }
+            h1 { font-size: 1.1em; }
+            #countdown { gap: 8px; margin-top: 18px; }
+            .count-box {
+                padding: 10px 8px 6px 8px;
+                min-width: 44px;
+                border-radius: 10px;
+            }
+            .count-number { font-size: 1.1em; }
+            .count-label { font-size: 0.85em; }
+        }
+        /* Sözleşme kutusu responsive */
+        @media (max-width: 600px) {
+            div[style*="position:fixed;"][style*="right:0;"] {
+                width: 98vw !important;
+                left: 0 !important;
+                right: 0 !important;
+                border-radius: 0 0 10px 10px !important;
+                padding-left: 2vw !important;
+                padding-right: 2vw !important;
+            }
+        }
+        /* Sağ alt butonlar responsive */
+        @media (max-width: 600px) {
+            div[style*="position:fixed;"][style*="bottom:"] {
+                width: 98vw !important;
+                left: 0 !important;
+                right: 0 !important;
+                justify-content: center !important;
+                padding-left: 2vw !important;
+                padding-right: 2vw !important;
+            }
+        }
+        /* Alt sol çekirdek ve balon responsive */
+        @media (max-width: 600px) {
+            div[style*="position:fixed;"][style*="left:0;"][style*="bottom:0;"] img {
+                width: 70px !important;
+            }
+            div[style*="position:fixed;"][style*="left:0;"][style*="bottom:0;"] span {
+                font-size: 0.75em !important;
+                padding: 6px 8px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sağda profesyonel sözleşme kutusu -->
+    <div style="position:fixed; top:10px; right:0; width:270px; background:#fff; border:2.5px solid #111; border-radius:6px 0 0 6px; box-shadow:-4px 4px 24px #0002; padding:12px 8px 10px 8px; z-index:100; font-family:'Segoe UI', Arial, sans-serif;">
+        <h2 style="margin-top:0; font-size:1em; color:#222; text-align:center; letter-spacing:0.5px;">ÇEKİRDEK &amp; KOLA BULUŞMASI SÖZLEŞMESİ</h2>
+        <hr style="border:0; border-top:1.2px solid #222; margin:8px 0 12px 0;">
+        <div style="font-size:0.85em; color:#222; line-height:1.5;">
+            <b>Sözleşme Tarihi:</b> <span>21 Ağustos 2027</span><br>
+            <b>Sözleşme Yeri:</b> Antalya ili sınırları içerisindeki herhangi bir sahil<br><br>
+            <b>Konu:</b> Taraflar, 21 Ağustos 2027 tarihinde Antalya'nın herhangi bir sahilinde bir araya gelerek çekirdek ve kola tüketmeyi karşılıklı olarak taahhüt etmişlerdir.<br><br>
+            <b>Madde 1:</b> Taraflar, belirtilen tarihte ve yerde buluşmayı kabul ve beyan eder.<br>
+            <b>Madde 2:</b> Taraflardan herhangi birinin geçerli bir mazeret göstermeksizin buluşmaya katılmaması halinde, diğer tarafın manevi tazminat talep etme hakkı saklıdır.<br>
+            <b>Madde 3:</b> Sözleşme, tarafların karşılıklı rızası ile imzalanmış olup, iki nüsha olarak düzenlenmiştir.<br>
+        </div>
+        <div style="margin-top:14px; display:flex; justify-content:space-between; gap:8px;">
+            <div style="flex:1; font-size:0.82em;">
+                <b>Taraf 1</b><br>
+                <span>İsim Soyisim: ........................................</span><br>
+                <span>İmza: ....................................................</span>
+            </div>
+            <div style="flex:1; font-size:0.82em;">
+                <b>Taraf 2</b><br>
+                <span>İsim Soyisim: ........................................</span><br>
+                <span>İmza: ....................................................</span>
+            </div>
+        </div>
+        <div style="margin-top:10px; text-align:center; font-size:0.78em; color:#666;">Bu sözleşme tarafların serbest iradesiyle elektronik ortamda hazırlanmıştır.</div>
+    </div>
+    <!-- Profesyonel Sözleşme Kutusu -->
+    <style>
+        .sozlesme-kutu {
+            max-width: 420px;
+            width: 95vw;
+            margin: 48px auto 0 auto;
+            background: #fff;
+            border: 2.5px solid #111;
+            border-radius: 8px;
+            box-shadow: 0 4px 32px #0002;
+            padding: 24px 24px 18px 24px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            z-index: 10;
+        }
+        .sozlesme-kutu h2 {
+            margin-top: 0;
+            font-size: 1.25em;
+            color: #222;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .sozlesme-kutu hr {
+            border: 0;
+            border-top: 1.5px solid #222;
+            margin: 12px 0 18px 0;
+        }
+        .sozlesme-icerik {
+            font-size: 1.07em;
+            color: #222;
+            line-height: 1.7;
+        }
+        .sozlesme-taraflar {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .sozlesme-taraflar > div {
+            flex: 1;
+            background: #f7fafc;
+            border-radius: 6px;
+            border: 1.5px solid #bbb;
+            padding: 10px 8px 8px 12px;
+            font-size: 0.98em;
+        }
+        .sozlesme-dipnot {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.97em;
+            color: #666;
+        }
+        @media (max-width: 600px) {
+            .sozlesme-kutu {
+                max-width: 99vw;
+                padding: 10px 2vw 10px 2vw;
+            }
+            .sozlesme-taraflar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+    <div class="container">
+        <h1>Sahilde çekirdek kola yapmaya kalan süre:</h1>
+        <div id="countdown"></div>
+        <div id="anlastik" style="margin-top:24px; font-size:1.3em; color:#16a34a; font-weight:bold; display:none;">Anlaştık</div>
+        <div id="reddedildi" style="margin-top:24px; font-size:1.3em; color:#dc2626; font-weight:bold; display:none;">&gt;:(</div>
+    </div>
+    <div style="position:fixed; left:0; bottom:0; display:flex; align-items:flex-end; z-index:10;">
+        <img src="cekirdek.png" alt="çekirdek" style="width:140px; height:auto; margin:0;">
+        <div style="position: relative; margin-left:12px; margin-bottom:18px;">
+            <span style="display:inline-block; font-size:1.05em; color:#222; background:#fff; border-radius:16px; padding:12px 18px; box-shadow:0 2px 8px #0001; font-weight:500; border:2px solid #222; position:relative;">benimle iki yil sonra 21 agustosta çekirdek kola yap tmm?</span>
+            <span style="position:absolute; left:-18px; bottom:12px; width:0; height:0; border-top:10px solid transparent; border-bottom:10px solid transparent; border-right:18px solid #fff; border-left:0 solid transparent; filter:drop-shadow(-2px 0 0 #222);"></span>
+        </div>
+    </div>
+    <div style="position:fixed; right:0; bottom:64px; width:270px; display:flex; gap:10px; justify-content:center; align-items:center; z-index:101; padding-bottom:0;">
+        <button id="onaylaBtn" style="background:#222; color:#fff; border:none; border-radius:8px; padding:7px 18px; font-size:1em; cursor:pointer; font-weight:500;">Onayla</button>
+        <button id="reddetBtn" style="background:#fff; color:#222; border:2px solid #222; border-radius:8px; padding:7px 18px; font-size:1em; cursor:pointer; font-weight:500;">Reddet</button>
+    </div>
+    <script>
+        const targetDate = new Date('2027-08-21T00:00:00');
+            // Onayla butonuna basınca "Anlaştık" yazısını göster
+            document.addEventListener('DOMContentLoaded', function() {
+                const onaylaBtn = document.getElementById('onaylaBtn');
+                const reddetBtn = document.getElementById('reddetBtn');
+                const anlastik = document.getElementById('anlastik');
+                const reddedildi = document.getElementById('reddedildi');
+                if (onaylaBtn) {
+                    onaylaBtn.onclick = function() {
+                        anlastik.style.display = 'block';
+                        reddedildi.style.display = 'none';
+                    };
+                }
+                if (reddetBtn) {
+                    reddetBtn.onclick = function() {
+                        anlastik.style.display = 'none';
+                        reddedildi.style.display = 'block';
+                    };
+                }
+            });
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+            const countdown = document.getElementById('countdown');
+            if (diff <= 0) {
+                countdown.innerHTML = '<span style="font-size:1.5em;color:#b91c1c;font-weight:bold;">Süre doldu!</span>';
+                clearInterval(timer);
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            countdown.innerHTML = `
+                <div class="count-box">
+                    <span class="count-number">${days}</span>
+                    <span class="count-label">gün</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-number">${hours}</span>
+                    <span class="count-label">saat</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-number">${minutes}</span>
+                    <span class="count-label">dakika</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-number">${seconds}</span>
+                    <span class="count-label">saniye</span>
+                </div>
+            `;
+        }
+        updateCountdown();
+        const timer = setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
